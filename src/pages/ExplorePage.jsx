@@ -25,7 +25,8 @@ export default function ExplorePage() {
     } else {
       setIsMoreLoading(true);
     }
-    let str = `${apiQueryString()}&page=${page}`;
+    // let str = `${apiQueryString()}&page=${page}`;
+    let str = [`${apiQueryString()}`, `page=${page}`].filter(Boolean).join("&");
     try {
       const { data: events, pagination } = await api.get(`/api/events?${str}`);
       if (thisRequestId !== activeRequestId.current) {
