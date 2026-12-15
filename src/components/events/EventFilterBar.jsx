@@ -257,9 +257,7 @@ export const EventFilterBar = memo(() => {
   }, [debouncedValue]);
 
   useEffect(() => {
-    if (filters.search !== searchVal && filters.search === "") {
-      setSearchVal("");
-    }
+      setSearchVal(filters.search);
   }, [filters.search]);
 
   useEffect(() => {
